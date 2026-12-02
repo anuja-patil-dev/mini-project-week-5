@@ -1,0 +1,13 @@
+<app-summary-bar [station]="station"></app-summary-bar>
+@if(loading){ 
+    <p>loading ....</p>
+}
+@else {
+    @for(s of station;track $index){
+    <p>{{s.name}}</p>
+    <p>{{s.city}}</p>
+}@empty {
+    <p>No Station Present</p>
+}
+}
+
