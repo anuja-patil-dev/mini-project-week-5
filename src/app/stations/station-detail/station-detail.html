@@ -1,1 +1,36 @@
-<p>station-detail works!</p>
+@if (loading) {
+  <p>Loading station...</p>
+}
+
+@if (notfound) {
+  <h2>Station Not Found!</h2>
+  <p>This station does not exist.</p>
+}
+
+@if (!loading && !notfound && station) {
+
+  <app-card>
+
+    <div card-title>
+      <h2>Station Details</h2>
+    </div>
+
+    <div card-body>
+
+      <p><strong>ID:</strong> {{ station.id }}</p>
+
+      <p><strong>Name:</strong> {{ station.name }}</p>
+
+      <button (click)="editStation()">Edit</button>
+
+      <button (click)="deleteStation()">Delete</button>
+
+      @if (deleteError) {
+        <p>{{ deleteError }}</p>
+      }
+
+    </div>
+
+  </app-card>
+
+}

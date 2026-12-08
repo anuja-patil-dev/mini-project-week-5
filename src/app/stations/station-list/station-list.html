@@ -1,13 +1,41 @@
+<input type="text" [formControl]="search">
 <app-summary-bar [station]="station"></app-summary-bar>
+<div>
+    @if(unit==='C'){
+        <button (click)="switchUnit('F')">Switch °F</button>
+    }
+    @else {
+        <button (click)="switchUnit('C')">Switch °C</button>
+    }
 @if(loading){ 
     <p>loading ....</p>
 }
 @else {
-    @for(s of station;track $index){
-    <p>{{s.name}}</p>
-    <p>{{s.city}}</p>
+    <div class="row">
+    @for(s of filterdStations;track $index){
+   <div class="col col-md-4 border p-4 gx-3">
+     <div>
+        <a [routerLink]="['/station',s.id]">name: {{s.name |titlecase}}</a>
+    <p>city: {{s.city |titlecase}}</p>
+    <p>type: {{s.type}}</p>
+    <p>lastReading: {{s.lastReadingC |temeperaturePipe:unit}}</p>
+    <p>lastReadingAt: {{s.lastReadingAt | date:'dd MMMM yyyy,HH:mm a'}}</p>
+    <p>installedOn: {{s.installedOn | date:'dd MMM yyyy'}}</p>
+    <span
+  class="badge"
+  [class.bg-success]="s.active"
+  [class.bg-danger]="!s.active">
+
+  {{ s.active ? 'Active' : 'Inactive' }}
+
+</span>
+     </div>
+   </div>
 }@empty {
     <p>No Station Present</p>
 }
+</div>
 }
+</div>
 
+<button routerLink="/station/new">new form</button>

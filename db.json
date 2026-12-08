@@ -7,7 +7,7 @@
       "type": "automatic",
       "installedOn": "2024-03-12",
       "active": false,
-      "lastReadingC": 31.4,
+      "lastReadingC": 31,
       "lastReadingAt": "2026-11-30T09:15:00"
     },
     {
@@ -47,7 +47,7 @@
       "type": "automatic",
       "installedOn": "2023-05-19",
       "active": true,
-      "lastReadingC": 26.9,
+      "lastReadingC": 29.8,
       "lastReadingAt": "2026-11-30T09:25:00"
     },
     {

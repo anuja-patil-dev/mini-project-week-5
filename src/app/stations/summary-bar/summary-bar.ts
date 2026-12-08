@@ -1,8 +1,10 @@
 import { Component, Input, input, OnChanges, SimpleChanges } from '@angular/core';
 import { Station } from '../station.model';
+import { CommonModule } from '@angular/common';
+
 
 @Component({
-  imports: [],
+  imports: [CommonModule],
   selector: 'app-summary-bar',
   styleUrl: './summary-bar.scss',
   templateUrl: './summary-bar.html',

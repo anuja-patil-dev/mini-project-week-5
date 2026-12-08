@@ -14,9 +14,11 @@ export class StationsServiceTs {
     getById(id:number):Promise<Station>{
         return firstValueFrom(this.http.get<Station>(`${this.api}/${id}`))
     }
-    create(station:Station):Promise<Station>{
-        return firstValueFrom(this.http.post<Station>(this.api,station))
-    }
+   create(station: Omit<Station, 'id'>): Promise<Station> {
+  return firstValueFrom(
+    this.http.post<Station>(this.api, station)
+  );
+}
     update(station:Station):Promise<Station>{
         return firstValueFrom(this.http.put<Station>(`${this.api}/${station.id}`,station))
     }

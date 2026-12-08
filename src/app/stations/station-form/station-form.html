@@ -1,1 +1,135 @@
-<p>station-form works!</p>
+
+<app-card>
+
+  <div card-title>
+    {{ isEdit ? 'Edit Station' : 'Add Station' }}
+  </div>
+
+  <div card-body>
+
+    @if (loading) {
+      <p>Loading...</p>
+    }
+
+    @if (error) {
+      <p>{{ error }}</p>
+    }
+
+    @if (!loading && !error) {
+
+      <form [formGroup]="form" (ngSubmit)="save()">
+
+        <div>
+          <label>Name</label>
+
+          <input
+            #nameInput
+            type="text"
+            placeholder="Enter station name"
+            formControlName="name"
+          >
+
+          @if (form.controls['name'].touched &&
+               form.controls['name'].invalid) {
+            <p>Name is required (at least 3 letters).</p>
+          }
+        </div>
+
+        <div>
+          <label>City</label>
+
+          <input
+            type="text"
+            placeholder="Enter city"
+            formControlName="city"
+          >
+
+          @if (form.controls['city'].touched &&
+               form.controls['city'].invalid) {
+            <p>City is required.</p>
+          }
+        </div>
+
+        <div>
+          <label>Station Type</label>
+
+          <select formControlName="type">
+            <option value="automatic">Automatic</option>
+            <option value="manual">Manual</option>
+          </select>
+
+          @if (form.controls['type'].touched &&
+               form.controls['type'].invalid) {
+            <p>Station type is required.</p>
+          }
+        </div>
+
+        <div>
+          <label>Installed On</label>
+
+          <input
+            type="date"
+            formControlName="installedOn"
+          >
+
+          @if (form.controls['installedOn'].touched &&
+               form.controls['installedOn'].invalid) {
+            <p>Installation date is required.</p>
+          }
+        </div>
+
+        <div>
+          <label>Station Status</label>
+
+          <select formControlName="active">
+            <option [ngValue]="true">Active</option>
+            <option [ngValue]="false">Inactive</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Last Reading (°C)</label>
+
+          <input
+            type="number"
+            placeholder="Enter temperature"
+            formControlName="lastReadingC"
+          >
+
+          @if (form.controls['lastReadingC'].touched &&
+               form.controls['lastReadingC'].invalid) {
+            <p>Temperature must be 0 or more.</p>
+          }
+        </div>
+
+        <div>
+          <label>Last Reading At</label>
+
+          <input
+            type="datetime-local"
+            formControlName="lastReadingAt"
+          >
+
+          @if (form.controls['lastReadingAt'].touched &&
+               form.controls['lastReadingAt'].invalid) {
+            <p>Last reading date and time is required.</p>
+          }
+        </div>
+
+        <button type="submit">
+          {{ isEdit ? 'Update Station' : 'Save Station' }}
+        </button>
+
+        <button
+          type="button"
+          (click)="router.navigate(['/stations'])"
+        >
+          Cancel
+        </button>
+
+      </form>
+    }
+
+  </div>
+
+</app-card>

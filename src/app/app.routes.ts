@@ -15,16 +15,18 @@ export const routes: Routes = [
         component:StationList
     },
     {
-        path:'station/:id',
-        component:StationDetail
-    },
-    {
-        path:'stations/new',
+        path:'station/new',
         component:StationForm
     },
+   
+    
     {
         path:'stations/:id/edit',
         component:StationForm
+    },
+     {
+        path:'station/:id',
+        component:StationDetail
     },
     {
         path:'**',
