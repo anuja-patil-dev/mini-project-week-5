@@ -1,7 +1,7 @@
 import { Injectable, Service } from '@angular/core';
 import { Station } from './station.model';
-import { firstValueFrom } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { firstValueFrom, Observable } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
 
 @Injectable({providedIn:'root'})
 export class StationsServiceTs {
@@ -24,5 +24,16 @@ export class StationsServiceTs {
     }
     delete(id:number):Promise<Station>{
         return firstValueFrom(this.http.delete<Station>(`${this.api}/${id}`))
+    }
+
+    search$(name:string,type:string):Observable<Station[]>{
+        let params=new HttpParams()
+        if(name){
+            params=params.set('name_like',name)
+        }
+         if (type && type !== 'all') {
+    params = params.set('type', type);
+  }
+        return this.http.get<Station[]>(this.api,{params})
     }
 }

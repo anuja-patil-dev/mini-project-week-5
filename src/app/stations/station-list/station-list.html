@@ -1,4 +1,9 @@
 <input type="text" [formControl]="search">
+ <select class="form-select" [formControl]="type">
+      <option value="all">All</option>
+      <option value="manual">manual</option>
+      <option value="automatic">automatic</option>
+    </select>
 <app-summary-bar [station]="station"></app-summary-bar>
 <div>
     @if(unit==='C'){
@@ -12,7 +17,7 @@
 }
 @else {
     <div class="row">
-    @for(s of filterdStations;track $index){
+    @for(s of results;track $index){
    <div class="col col-md-4 border p-4 gx-3">
      <div>
         <a [routerLink]="['/station',s.id]">name: {{s.name |titlecase}}</a>
