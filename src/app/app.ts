@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Stationstore } from './station.store';
+import { Station } from './stations/station.model';
 
 @Component({
   imports: [RouterOutlet],
@@ -7,6 +9,13 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('weather-stations');
+export class App implements OnInit {
+ 
+  station:Station[]=[]
+ constructor(private store:Stationstore){}
+ async ngOnInit():Promise<void>{
+     await this.store.load()
+    
+  }
+  count=computed(()=>this.store.stations().length)
 }

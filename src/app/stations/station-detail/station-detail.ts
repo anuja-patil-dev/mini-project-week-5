@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { StationsServiceTs } from '../stations.service.ts';
 import { Station } from '../station.model.js';
 import { Card } from '../../shared/card/card.js';
+import { Stationstore } from '../../station.store.js';
 @Component({
   selector: 'app-station-detail',
   imports: [Card],
@@ -16,11 +17,12 @@ export class StationDetail implements OnInit {
     private service: StationsServiceTs,
     private route: ActivatedRoute,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private store:Stationstore
   ) {}
 
   id: number = 0;
-  station!: Station;
+  station!: Station | undefined;
 
   notfound: boolean = false;
   loading: boolean = true;
@@ -37,8 +39,10 @@ export class StationDetail implements OnInit {
       this.loading = false;
       return;
     }
+    this.station= await this.store.getById(this.id)
 
-    try {
+   if(!this.station){
+     try {
       this.station = await this.service.getById(this.id);
 
       if (!this.station) {
@@ -49,8 +53,10 @@ export class StationDetail implements OnInit {
       this.notfound = true;
     } finally {
       this.loading = false;
-      this.cdr.markForCheck();
+      
     }
+   }
+   this.cdr.markForCheck();
   }
 
   editStation(): void {
@@ -58,17 +64,17 @@ export class StationDetail implements OnInit {
   }
 
   
-  async deleteStation(): Promise<void> {
+  async deleteStation() {
 
     try {
 
-      if (!confirm(`Are you sure  ${this.station.name}?`)) {
+      if (!confirm(`Are you sure  ${this.station?.name}?`)) {
         return;
       }
 
       this.deleteError = '';
 
-      await this.service.delete(this.id);
+      await this.store.remove(this.id)
 
       this.router.navigate(['/stations']);
 

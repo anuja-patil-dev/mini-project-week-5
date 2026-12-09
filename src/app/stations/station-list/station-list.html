@@ -4,9 +4,9 @@
       <option value="manual">manual</option>
       <option value="automatic">automatic</option>
     </select>
-<app-summary-bar [station]="station"></app-summary-bar>
+<app-summary-bar></app-summary-bar>
 <div>
-    @if(unit==='C'){
+    @if(store.unit()=== 'C'){
         <button (click)="switchUnit('F')">Switch °F</button>
     }
     @else {
@@ -23,7 +23,7 @@
         <a [routerLink]="['/station',s.id]">name: {{s.name |titlecase}}</a>
     <p>city: {{s.city |titlecase}}</p>
     <p>type: {{s.type}}</p>
-    <p>lastReading: {{s.lastReadingC |temeperaturePipe:unit}}</p>
+    <p>lastReading: {{s.lastReadingC |temeperaturePipe:store.unit()}}</p>
     <p>lastReadingAt: {{s.lastReadingAt | date:'dd MMMM yyyy,HH:mm a'}}</p>
     <p>installedOn: {{s.installedOn | date:'dd MMM yyyy'}}</p>
     <span

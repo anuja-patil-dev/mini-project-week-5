@@ -14,6 +14,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { StationsServiceTs } from '../stations.service.ts';
 import { Card } from '../../shared/card/card.js';
 import { Station } from '../station.model.js';
+import { Stationstore } from '../../station.store.js';
 
 
 
@@ -40,7 +41,8 @@ export class StationForm implements OnInit, AfterViewInit {
     private service: StationsServiceTs,
     private route: ActivatedRoute,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private store:Stationstore
   ) {
 
     this.form = this.fb.nonNullable.group({
@@ -101,7 +103,7 @@ export class StationForm implements OnInit, AfterViewInit {
   }
 
   
-async save(): Promise<void> {
+async save(){
 
   this.submitted = true;
 
@@ -121,11 +123,11 @@ async save(): Promise<void> {
         ...data
       };
 
-      await this.service.update(station);
+      await this.store.update(station)
 
     } else {
 
-      await this.service.create(data);
+      await this.store.create(data);
 
     }
 

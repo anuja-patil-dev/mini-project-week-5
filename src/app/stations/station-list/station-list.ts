@@ -8,6 +8,7 @@ import { TemeperaturePipeTsPipe } from '../temeperature.pipe.ts-pipe';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { Stationstore } from '../../station.store';
 
 @Component({
   imports: [SummaryBar,TemeperaturePipeTsPipe,CommonModule,FormsModule,ReactiveFormsModule,RouterLink],
@@ -26,7 +27,7 @@ export class StationList implements OnInit,OnDestroy {
     search = new FormControl('', { nonNullable: true });
     type=new FormControl('all',{nonNullable:true})
     
-  constructor(private service:StationsServiceTs,private cdr:ChangeDetectorRef){}
+  constructor(private service:StationsServiceTs,private store:Stationstore, private cdr:ChangeDetectorRef){}
   
 ngOnInit(): void {
 
@@ -84,7 +85,7 @@ ngOnInit(): void {
     this.distroy$.complete()
   }
  switchUnit(unit: 'C' | 'F') {
-  this.unit = unit;
+  this.store.setUnit(unit);
 }
 //   private async load():Promise<void>{
 //     this.loading=this.station.length === 0
