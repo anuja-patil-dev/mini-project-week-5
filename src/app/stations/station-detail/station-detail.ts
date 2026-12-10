@@ -39,7 +39,15 @@ export class StationDetail implements OnInit {
       this.loading = false;
       return;
     }
-    this.station= await this.store.getById(this.id)
+  try{
+    this.loading=true
+      this.station= this.store.getById(this.id)
+     this.loading=false
+    console.log(this.station)
+  }
+  catch{
+    this.notfound=true
+  }
 
    if(!this.station){
      try {

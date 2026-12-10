@@ -14,7 +14,7 @@ export class App implements OnInit {
   station:Station[]=[]
  constructor(private store:Stationstore){}
  async ngOnInit():Promise<void>{
-     await this.store.load()
+     this.store.station.reload()
     
   }
   count=computed(()=>this.store.stations().length)

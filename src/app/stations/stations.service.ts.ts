@@ -26,7 +26,22 @@ export class StationsServiceTs {
         return firstValueFrom(this.http.delete<Station>(`${this.api}/${id}`))
     }
 
-    search$(name:string,type:string):Observable<Station[]>{
+
+    // week 6 day 1
+//     search$(name:string,type:string):Observable<Station[]>{
+//         let params=new HttpParams()
+//         if(name){
+//             params=params.set('name_like',name)
+//         }
+//          if (type && type !== 'all') {
+//     params = params.set('type', type);
+//   }
+//         return this.http.get<Station[]>(this.api,{params})
+//     }
+
+
+// week 6 day 3
+search(name:string,type:string):Observable<Station[]>{
         let params=new HttpParams()
         if(name){
             params=params.set('name_like',name)

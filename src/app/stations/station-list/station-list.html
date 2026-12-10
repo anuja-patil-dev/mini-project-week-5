@@ -17,7 +17,7 @@
 }
 @else {
     <div class="row">
-    @for(s of results;track $index){
+    @for(s of stations.value() ?? [];track $index){
    <div class="col col-md-4 border p-4 gx-3">
      <div>
         <a [routerLink]="['/station',s.id]">name: {{s.name |titlecase}}</a>
