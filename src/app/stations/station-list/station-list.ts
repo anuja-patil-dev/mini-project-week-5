@@ -4,15 +4,16 @@ import { StationsServiceTs } from '../stations.service.ts';
 import { Station } from '../station.model';
 import { catchError, combineLatest, debounceTime, distinctUntilChanged, interval, map, of, startWith, Subject, switchMap, takeUntil, tap } from 'rxjs';
 import { SummaryBar } from '../summary-bar/summary-bar';
-import { TemeperaturePipeTsPipe } from '../temeperature.pipe.ts-pipe';
+
 import { CommonModule } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { Stationstore } from '../../station.store';
 import { rxResource, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AciveDirective } from '../../shared/acive-directive';
 
 @Component({
-  imports: [SummaryBar,TemeperaturePipeTsPipe,CommonModule,FormsModule,ReactiveFormsModule,RouterLink],
+  imports: [SummaryBar,CommonModule,FormsModule,ReactiveFormsModule,RouterLink,AciveDirective],
   selector: 'app-station-list',
   styleUrl: './station-list.scss',
   templateUrl: './station-list.html',

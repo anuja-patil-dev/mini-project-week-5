@@ -17,13 +17,24 @@
 
     <div card-body>
 
-      <p><strong>ID:</strong> {{ station.id }}</p>
+      <p ><strong>ID:</strong> {{ station.id }}</p>
 
       <p><strong>Name:</strong> {{ station.name }}</p>
+      <p><strong>Active:</strong> {{ station.active }}</p>
+      <p><strong>installedOn:</strong> {{ station.installedOn }}</p>
+      <p><strong>city:</strong> {{ station.city }}</p>
+      <p><strong>lastReadingAt:</strong> {{ station.lastReadingAt | date: 'dd/mm/yyyy'}}</p>
+      
 
       <button (click)="editStation()">Edit</button>
 
-      <button (click)="deleteStation()">Delete</button>
+      <button
+  appConfirm="Are you sure you want to delete this station?"
+  (confirmed)="deleteStation()">
+
+  Delete
+
+</button>
 
       @if (deleteError) {
         <p>{{ deleteError }}</p>

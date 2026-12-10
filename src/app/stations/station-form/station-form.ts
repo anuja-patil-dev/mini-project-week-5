@@ -15,18 +15,19 @@ import { StationsServiceTs } from '../stations.service.ts';
 import { Card } from '../../shared/card/card.js';
 import { Station } from '../station.model.js';
 import { Stationstore } from '../../station.store.js';
+import { Autofocus } from '../../shared/autofocus.js';
 
 
 
 @Component({
-  imports: [ReactiveFormsModule, Card],
+  imports: [ReactiveFormsModule, Card,Autofocus],
   selector: 'app-station-form',
   styleUrl: './station-form.scss',
   templateUrl: './station-form.html',
 })
-export class StationForm implements OnInit, AfterViewInit {
+export class StationForm implements OnInit {
   
- @ViewChild('nameInput') nameInput!: ElementRef<HTMLInputElement>;
+//  @ViewChild('nameInput') nameInput!: ElementRef<HTMLInputElement>;
 
   isEdit = false;
   loading = false;
@@ -56,9 +57,9 @@ export class StationForm implements OnInit, AfterViewInit {
     });
 
   }
-  ngAfterViewInit(): void {
-    this.nameInput.nativeElement.focus();
-  }
+  // ngAfterViewInit(): void {
+  //   this.nameInput.nativeElement.focus();
+  // }
 
   async ngOnInit(): Promise<void> {
 

@@ -5,9 +5,12 @@ import { StationsServiceTs } from '../stations.service.ts';
 import { Station } from '../station.model.js';
 import { Card } from '../../shared/card/card.js';
 import { Stationstore } from '../../station.store.js';
+import { DatePipe } from '@angular/common';
+import { DeleteDirectivity } from '../../shared/delete-directivity.js';
+
 @Component({
   selector: 'app-station-detail',
-  imports: [Card],
+  imports: [Card,DatePipe,DeleteDirectivity],
   templateUrl: './station-detail.html',
   styleUrl: './station-detail.scss',
 })
@@ -76,9 +79,9 @@ export class StationDetail implements OnInit {
 
     try {
 
-      if (!confirm(`Are you sure  ${this.station?.name}?`)) {
-        return;
-      }
+      // if (!confirm(`Are you sure  ${this.station?.name}?`)) {
+      //   return;
+      // }
 
       this.deleteError = '';
 
